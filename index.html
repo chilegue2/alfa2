@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مكتب أعمال السكريتاريا والاستشارة الإدارية</title>
+  <meta
+    name="description"
+    content="مكتب أعمال السكريتاريا والاستشارة الإدارية يقدم خدمات تحرير الوثائق، إعداد الملفات الإدارية، إدخال البيانات، والطباعة بصياغة مهنية وتنظيم دقيق."
+  >
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4efe6;
+      --surface: rgba(255, 255, 255, 0.8);
+      --surface-strong: #fffdfa;
+      --ink: #182430;
+      --muted: #5f6e7b;
+      --primary: #0f5f5c;
+      --primary-deep: #0b4b48;
+      --primary-soft: #dbefec;
+      --accent: #ba7a35;
+      --accent-soft: #f5e7d6;
+      --line: rgba(24, 36, 48, 0.1);
+      --shadow: 0 24px 70px rgba(19, 31, 43, 0.12);
+      --radius-lg: 30px;
+      --radius-md: 20px;
+      --radius-sm: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Cairo", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 100% 0%, rgba(186, 122, 53, 0.15), transparent 30%),
+        radial-gradient(circle at 0% 100%, rgba(15, 95, 92, 0.16), transparent 28%),
+        linear-gradient(135deg, #fbf7f0 0%, #f0e7d8 46%, #edf6f4 100%);
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page-shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 18px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 10px 40px rgba(19, 31, 43, 0.08);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      box-shadow: 0 14px 28px rgba(15, 95, 92, 0.22);
+      flex: 0 0 auto;
+    }
+
+    .brand-text strong,
+    .brand-text span {
+      display: block;
+    }
+
+    .brand-text strong {
+      font-size: 1rem;
+      line-height: 1.3;
+    }
+
+    .brand-text span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--muted);
+      font-size: 0.96rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .cta-link {
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+      color: #fff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr);
+      gap: 22px;
+      align-items: stretch;
+      margin-top: 30px;
+    }
+
+    .glass-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      padding: 44px;
+    }
+
+    .hero-card::before,
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-card::before {
+      width: 300px;
+      height: 300px;
+      top: -150px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(15, 95, 92, 0.18), transparent 70%);
+    }
+
+    .hero-card::after {
+      width: 260px;
+      height: 260px;
+      bottom: -130px;
+      right: -120px;
+      background: radial-gradient(circle, rgba(186, 122, 53, 0.18), transparent 70%);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(186, 122, 53, 0.14);
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 11ch;
+      font-size: clamp(2.4rem, 5vw, 4.6rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy {
+      max-width: 60ch;
+      color: var(--muted);
+      font-size: 1.06rem;
+      line-height: 1.95;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border-radius: 18px;
+      font-weight: 700;
+      transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+      color: #fff;
+      box-shadow: 0 18px 34px rgba(15, 95, 92, 0.24);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .hero-trust {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(24, 36, 48, 0.06);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--primary-deep);
+      font-size: 1.45rem;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.7;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .info-panel,
+    .services-grid article,
+    .feature-card,
+    .process-card,
+    .contact-card,
+    .cta-band {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-lg);
+    }
+
+    .info-panel {
+      padding: 28px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title h2,
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      line-height: 1.2;
+    }
+
+    .panel-title span {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .mini-card-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 18px;
+      border-radius: 22px;
+      background: var(--surface-strong);
+      border: 1px solid rgba(24, 36, 48, 0.08);
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1.02rem;
+    }
+
+    .mini-card p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .mini-note {
+      display: flex;
+      gap: 12px;
+      align-items: start;
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(15, 95, 92, 0.08), rgba(186, 122, 53, 0.12));
+    }
+
+    .mini-note strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mini-note p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 0.94rem;
+    }
+
+    .section {
+      margin-top: 30px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .section-header p {
+      max-width: 58ch;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+
+    .services-grid,
+    .features-grid,
+    .process-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .services-grid,
+    .features-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .contact-grid {
+      grid-template-columns: 0.9fr 1.1fr;
+    }
+
+    .services-grid article,
+    .feature-card,
+    .process-card,
+    .contact-card {
+      padding: 28px;
+    }
+
+    .card-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(15, 95, 92, 0.12), rgba(186, 122, 53, 0.18));
+      color: var(--primary-deep);
+      font-weight: 800;
+      margin-bottom: 18px;
+    }
+
+    .services-grid h3,
+    .feature-card h3,
+    .process-card h3,
+    .contact-card h3,
+    .cta-band h3 {
+      font-size: 1.18rem;
+      margin-bottom: 10px;
+    }
+
+    .services-grid p,
+    .feature-card p,
+    .process-card p,
+    .contact-card p,
+    .footer-copy,
+    .contact-list li,
+    .contact-mini li,
+    .service-list li {
+      color: var(--muted);
+      line-height: 1.85;
+      font-size: 0.97rem;
+    }
+
+    .service-list,
+    .contact-list,
+    .contact-mini {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .service-list li,
+    .contact-mini li {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(24, 36, 48, 0.06);
+    }
+
+    .feature-card {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::after {
+      content: "";
+      position: absolute;
+      inset: auto auto -30px -30px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(15, 95, 92, 0.12), transparent 72%);
+    }
+
+    .feature-badge {
+      display: inline-flex;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #9a5d1e;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .process-card {
+      text-align: center;
+    }
+
+    .process-number {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 16px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 14px 26px rgba(15, 95, 92, 0.18);
+    }
+
+    .cta-band {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      align-items: center;
+      padding: 32px;
+      margin-top: 30px;
+      background:
+        linear-gradient(135deg, rgba(15, 95, 92, 0.94), rgba(11, 75, 72, 0.94)),
+        linear-gradient(45deg, rgba(186, 122, 53, 0.25), rgba(255, 255, 255, 0));
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-band::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -100px auto;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.16), transparent 70%);
+    }
+
+    .cta-band p {
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.9;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-start;
+    }
+
+    .button-light {
+      background: #fff;
+      color: var(--primary-deep);
+    }
+
+    .button-outline {
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-card strong {
+      color: var(--primary-deep);
+    }
+
+    .contact-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(24, 36, 48, 0.08);
+    }
+
+    .contact-list li:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid rgba(24, 36, 48, 0.12);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font: inherit;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: rgba(15, 95, 92, 0.5);
+      box-shadow: 0 0 0 4px rgba(15, 95, 92, 0.12);
+    }
+
+    textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-note {
+      display: none;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-weight: 700;
+      line-height: 1.8;
+    }
+
+    .form-note.is-visible {
+      display: block;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-top: 30px;
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-copy strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .floating-contact {
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #25d366, #159947);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 16px 28px rgba(21, 153, 71, 0.28);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fade-up 650ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 80ms; }
+    .delay-2 { animation-delay: 160ms; }
+    .delay-3 { animation-delay: 240ms; }
+    .delay-4 { animation-delay: 320ms; }
+
+    @keyframes fade-up {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .hero,
+      .services-grid,
+      .features-grid,
+      .contact-grid,
+      .cta-band {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 760px) {
+      .page-shell {
+        width: min(100% - 20px, 1180px);
+      }
+
+      .topbar {
+        border-radius: 28px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .brand {
+        justify-content: center;
+      }
+
+      .brand-text {
+        text-align: center;
+      }
+
+      .nav-links {
+        gap: 14px;
+      }
+
+      .hero-card,
+      .info-panel,
+      .services-grid article,
+      .feature-card,
+      .process-card,
+      .contact-card,
+      .cta-band {
+        padding: 22px;
+      }
+
+      .hero-trust,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        max-width: none;
+        font-size: 2.35rem;
+      }
+
+      .section-header,
+      .footer {
+        flex-direction: column;
+        align-items: start;
+      }
+
+      .contact-list li {
+        flex-direction: column;
+      }
+
+      .floating-contact {
+        left: 12px;
+        right: 12px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar reveal">
+      <div class="brand">
+        <div class="brand-badge">م</div>
+        <div class="brand-text">
+          <strong>مكتب أعمال السكريتاريا والاستشارة الإدارية</strong>
+          <span>خدمات مكتبية وإدارية بصياغة مهنية وتنظيم دقيق</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#services">الخدمات</a>
+        <a href="#features">المزايا</a>
+        <a href="#process">آلية العمل</a>
+        <a href="#contact">التواصل</a>
+        <a class="cta-link" href="#contact">اطلب خدمتك</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <article class="hero-card glass-card reveal delay-1">
+          <div class="eyebrow">حلول إدارية موثوقة للأفراد والمؤسسات</div>
+          <h1>صياغة دقيقة وخدمة مكتبية تليق بأعمالك</h1>
+          <p class="hero-copy">
+            يقدم مكتب أعمال السكريتاريا والاستشارة الإدارية خدمات تحرير الوثائق، إعداد المراسلات الرسمية،
+            ترتيب الملفات الإدارية، إدخال البيانات، وتجهيز المستندات للطباعة والتسليم. يتم استقبال طلبات
+            الخدمة مباشرة باسم شيلق عبر البريد الإلكتروني أو واتساب، لضمان متابعة واضحة وسريعة حتى اكتمال العمل.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#services">استعراض الخدمات</a>
+            <a class="button button-secondary" href="https://wa.me/213662807408?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D8%AF%D9%89%20%D8%B4%D9%8A%D9%84%D9%82" target="_blank" rel="noreferrer">راسل شيلق عبر واتساب</a>
+          </div>
+          <div class="hero-trust">
+            <div class="stat">
+              <strong>صياغة رسمية</strong>
+              <span>محتوى مرتب ومناسب للمراسلات والملفات الإدارية.</span>
+            </div>
+            <div class="stat">
+              <strong>تنفيذ منظم</strong>
+              <span>كل طلب يمر بخطوات واضحة من الاستلام حتى التسليم.</span>
+            </div>
+            <div class="stat">
+              <strong>استجابة سريعة</strong>
+              <span>سهولة في التواصل ومتابعة مباشرة حتى اكتمال الخدمة.</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="hero-side">
+          <section class="info-panel reveal delay-2">
+            <div class="panel-title">
+              <h2>خدماتنا الأساسية</h2>
+              <span>احترافية</span>
+            </div>
+            <div class="mini-card-grid">
+              <article class="mini-card">
+                <strong>تحرير الوثائق</strong>
+                <p>إعداد الطلبات، الرسائل، العقود، والتقارير بشكل منظم ولغة واضحة.</p>
+              </article>
+              <article class="mini-card">
+                <strong>أعمال السكريتاريا</strong>
+                <p>تنسيق المراسلات، إدخال البيانات، وترتيب الملفات للأعمال اليومية والمهنية.</p>
+              </article>
+              <article class="mini-card">
+                <strong>استشارة إدارية</strong>
+                <p>مرافقة في إعداد الملفات والنماذج الإدارية وتقديمها بطريقة سليمة ومفهومة.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="info-panel reveal delay-3">
+            <div class="mini-note">
+              <div class="card-icon">+</div>
+              <div>
+                <strong>جاهزون لاستقبال الطلبات</strong>
+                <p>يمكنك إرسال تفاصيل الخدمة المطلوبة إلى شيلق عبر البريد أو واتساب، وسيتم توجيهك لأفضل صيغة تنفيذ تناسب نوع الوثيقة أو الملف.</p>
+              </div>
+            </div>
+          </section>
+        </aside>
+      </section>
+
+      <section class="section reveal delay-1" id="services">
+        <div class="section-header">
+          <div>
+            <h2>الخدمات التي نقدمها</h2>
+            <p>عرض واضح للخدمات الأكثر طلباً حتى يفهم الزائر بسرعة ما الذي يمكن إنجازه له داخل المكتب.</p>
+          </div>
+        </div>
+        <div class="services-grid">
+          <article>
+            <div class="card-icon">01</div>
+            <h3>تحرير الوثائق والملفات</h3>
+            <p>صياغة النصوص وتنسيقها بشكل احترافي مع ترتيب الفقرات والعناوين وتجهيز النسخة النهائية للطباعة أو الإرسال.</p>
+            <ul class="service-list">
+              <li>طلبات ورسائل رسمية</li>
+              <li>تقارير وسير ذاتية</li>
+              <li>تنسيق ملفات Word و PDF</li>
+            </ul>
+          </article>
+          <article>
+            <div class="card-icon">02</div>
+            <h3>النسخ والطباعة وإدخال البيانات</h3>
+            <p>إدخال البيانات ونسخ المحتوى من أوراق أو صور أو مسودات إلى ملفات مرتبة قابلة للطباعة والاستخدام الفوري.</p>
+            <ul class="service-list">
+              <li>إدخال بيانات وقوائم</li>
+              <li>نسخ نصوص ومستندات</li>
+              <li>إخراج ملفات جاهزة للطباعة</li>
+            </ul>
+          </article>
+          <article>
+            <div class="card-icon">03</div>
+            <h3>إعداد الملفات الإدارية</h3>
+            <p>مساعدة عملية في ترتيب الوثائق والمرفقات والنماذج الإدارية بما يسهل تقديم الملف بشكل منظم ومهني.</p>
+            <ul class="service-list">
+              <li>ترتيب مرفقات ومعاملات</li>
+              <li>إعداد طلبات وإفادات</li>
+              <li>نماذج جاهزة وقابلة للتعديل</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal delay-2" id="features">
+        <div class="section-header">
+          <div>
+            <h2>لماذا يبدو العمل معنا أكثر مهنية؟</h2>
+            <p>هذه العناصر تبني الثقة مباشرة مع الزائر وتوضح أن الخدمة ليست مجرد كتابة، بل تنظيم وإنجاز وإخراج رسمي محترم.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-badge">دقة في الصياغة</span>
+            <h3>محتوى واضح ومهني</h3>
+            <p>نهتم باختيار أسلوب مناسب لكل وثيقة بحيث يكون النص مفهوماً، منسقاً، وقابلاً للاعتماد في السياق الإداري أو المهني.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">تنظيم الملفات</span>
+            <h3>ترتيب يساعد على القبول</h3>
+            <p>تجميع المرفقات والنماذج وترتيبها يسهّل على العميل تقديم ملفه دون فوضى أو نقص في العناصر الأساسية.</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-badge">تواصل مباشر</span>
+            <h3>استجابة سريعة وواضحة</h3>
+            <p>نوفر قنوات تواصل مباشرة لمتابعة الطلب والرد على الاستفسارات، مع توضيح الخطوات المتبقية بشكل بسيط.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal delay-3" id="process">
+        <div class="section-header">
+          <div>
+            <h2>آلية العمل</h2>
+            <p>قسم عملي يطمئن العميل ويشرح له ما سيحدث بعد إرسال الطلب لأول مرة.</p>
+          </div>
+        </div>
+        <div class="process-grid">
+          <article class="process-card">
+            <div class="process-number">1</div>
+            <h3>استلام الطلب</h3>
+            <p>يتم استلام تفاصيل الخدمة أو الوثائق الأساسية المطلوبة للبدء.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-number">2</div>
+            <h3>مراجعة المحتوى</h3>
+            <p>نحدد نوع الخدمة والصياغة المناسبة ونرتب الأولويات قبل التنفيذ.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-number">3</div>
+            <h3>التنفيذ والتنسيق</h3>
+            <p>يتم إعداد الملف أو الوثيقة بدقة ثم مراجعته شكلاً ومضموناً.</p>
+          </article>
+          <article class="process-card">
+            <div class="process-number">4</div>
+            <h3>التسليم والمتابعة</h3>
+            <p>تسليم النسخة النهائية مع إمكانية التواصل لاستكمال أي تعديل مطلوب.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="cta-band reveal delay-4">
+        <div>
+          <h3>هل لديك وثيقة أو ملف إداري يحتاج إلى ترتيب وصياغة سريعة؟</h3>
+          <p>أرسل طلبك الآن إلى شيلق عبر البريد الإلكتروني أو واتساب، وسنساعدك في تجهيز المستند بالشكل المناسب لطبيعة العمل أو الجهة التي سيقدم إليها.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="button button-light" href="https://wa.me/213662807408?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B9%D8%A8%D8%B1%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8" target="_blank" rel="noreferrer">واتساب شيلق</a>
+          <a class="button button-outline" href="https://mail.google.com/mail/?view=cm&fs=1&to=chilegue2@gmail.com&su=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noreferrer">إرسال الطلب بالبريد</a>
+        </div>
+      </section>
+
+      <section class="section reveal delay-2" id="contact">
+        <div class="section-header">
+          <div>
+            <h2>تواصل معنا</h2>
+            <p>يمكنك الاتصال مباشرة أو تعبئة النموذج التالي ثم إرسال الطلب فوراً إلى واتساب أو البريد باسم شيلق.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>بيانات المكتب</h3>
+            <p>يتم استقبال طلبات الخدمة باسم شيلق عبر البريد الإلكتروني أو واتساب لتسهيل الوصول السريع والمتابعة المباشرة.</p>
+            <ul class="contact-list">
+              <li>
+                <strong>الهاتف</strong>
+                <a href="tel:+213662807408">213662807408</a>
+              </li>
+              <li>
+                <strong>البريد الإلكتروني</strong>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=chilegue2@gmail.com&su=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noreferrer">chilegue2@gmail.com</a>
+              </li>
+              <li>
+                <strong>اسم المستلم</strong>
+                <span>شيلق</span>
+              </li>
+              <li>
+                <strong>اسم المكتب</strong>
+                <span>مكتب أعمال السكريتاريا والاستشارة الإدارية</span>
+              </li>
+            </ul>
+            <ul class="contact-mini">
+              <li>مناسب للأفراد وأصحاب الأعمال الصغيرة</li>
+              <li>استقبال الطلبات المتعلقة بالتحرير والخدمات الإدارية باسم شيلق</li>
+              <li>إمكانية المتابعة عبر البريد الإلكتروني أو واتساب</li>
+            </ul>
+            <div class="contact-actions">
+              <a class="button button-primary" href="https://wa.me/213662807408?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D9%87%D8%B0%D8%A7%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%84%D9%84%D8%A3%D8%B3%D8%AA%D8%A7%D8%B0%20%D8%B4%D9%8A%D9%84%D9%82" target="_blank" rel="noreferrer">واتساب شيلق</a>
+              <a class="button button-secondary" href="https://mail.google.com/mail/?view=cm&fs=1&to=chilegue2@gmail.com&su=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9" target="_blank" rel="noreferrer">إرسال بريد</a>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <h3>نموذج طلب سريع</h3>
+            <form class="contact-form" id="contactForm">
+              <div class="field">
+                <label for="name">الاسم الكامل</label>
+                <input id="name" type="text" placeholder="اكتب اسمك الكامل" required>
+              </div>
+              <div class="field">
+                <label for="phone">رقم الهاتف</label>
+                <input id="phone" type="tel" placeholder="أدخل رقم الهاتف" required>
+              </div>
+              <div class="field">
+                <label for="service">نوع الخدمة</label>
+                <input id="service" type="text" placeholder="مثال: تحرير رسالة إدارية أو إعداد ملف" required>
+              </div>
+              <div class="field">
+                <label for="message">تفاصيل الطلب</label>
+                <textarea id="message" placeholder="اكتب تفاصيل مختصرة عن الوثيقة أو الخدمة المطلوبة" required></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="button button-primary" id="sendWhatsapp" type="submit">إرسال عبر واتساب</button>
+                <button class="button button-secondary" id="sendEmail" type="button">إرسال عبر البريد</button>
+              </div>
+              <div class="form-note" id="formNote">تم تجهيز طلبك. اختر واتساب أو البريد لإرساله مباشرة إلى شيلق بالمعلومات التي أدخلتها.</div>
+            </form>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer reveal delay-3">
+      <div class="footer-copy">
+        <strong>مكتب أعمال السكريتاريا والاستشارة الإدارية</strong>
+        <span>استقبال طلبات الخدمة عبر البريد الإلكتروني أو واتساب باسم شيلق.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#services">الخدمات</a>
+        <a href="#process">آلية العمل</a>
+        <a href="#contact">التواصل</a>
+      </div>
+    </footer>
+  </div>
+
+  <a
+    class="floating-contact"
+    href="https://wa.me/213662807408?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%20%D9%85%D9%86%20%D8%B4%D9%8A%D9%84%D9%82"
+    target="_blank"
+    rel="noreferrer"
+    aria-label="تواصل مع شيلق عبر واتساب"
+  >
+    راسل شيلق
+  </a>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const formNote = document.getElementById("formNote");
+    const sendEmailButton = document.getElementById("sendEmail");
+    const whatsappNumber = "213662807408";
+    const emailAddress = "chilegue2@gmail.com";
+
+    function buildRequestMessage() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      return {
+        name,
+        phone,
+        service,
+        message,
+        text:
+`السلام عليكم، هذا طلب خدمة جديد باسم:
+الاسم: ${name}
+رقم الهاتف: ${phone}
+نوع الخدمة: ${service}
+تفاصيل الطلب: ${message}`
+      };
+    }
+
+    contactForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+      const request = buildRequestMessage();
+      formNote.classList.add("is-visible");
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(request.text)}`, "_blank", "noopener");
+    });
+
+    sendEmailButton.addEventListener("click", function () {
+      if (!contactForm.reportValidity()) {
+        return;
+      }
+      const request = buildRequestMessage();
+      formNote.classList.add("is-visible");
+      const subject = encodeURIComponent(`طلب خدمة من ${request.name}`);
+      const body = encodeURIComponent(request.text);
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailAddress)}&su=${subject}&body=${body}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
